@@ -1,14 +1,9 @@
 public class Route {
 
-    private String routeId;
-    private String startPoint;
-    private String endPoint;
     private double distance;
 
-    public Route(String routeId, String startPoint, String endPoint, double distance) {
-        this.routeId = routeId;
-        this.startPoint = startPoint;
-        this.endPoint = endPoint;
+    public Route(double distance) {
+
         this.distance = distance;
     }
 
@@ -16,7 +11,4 @@ public class Route {
         return distance;
     }
 
-    public String getRouteDetails() {
-        return startPoint + " to " + endPoint + " (" + distance + " km)";
     }
-}

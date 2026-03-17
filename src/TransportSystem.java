@@ -1,26 +1,64 @@
+import java.util.Scanner;
+
 public class TransportSystem {
 
     public static void main(String[] args) {
 
-        Route route1 = new Route("R1", "CBD", "Westlands", 10);
+         Scanner input = new Scanner(System.in);
 
-        Bus bus1 = new Bus("B101", 50, route1, "Express");
+         try {
 
-        Passenger passenger1 = new Passenger("P01", "John", 100);
+             System.out.print("Enter route distance (km): ");
+             double distance = input.nextDouble();
+            Route route = new Route(distance);
 
-        bus1.start();
+             input.nextLine(); // clear buffer
 
-        double fare = bus1.calculateFare(route1.getDistance());
-        System.out.println("Fare: " + fare);
+             System.out.print("Enter Bus ID: ");
+             String busId = input.nextLine();
 
-        passenger1.displayRole();
-        passenger1.pay(fare);
+             System.out.print("Enter fare rate per km: ");
+             double rate = input.nextDouble();
 
-        bus1.updateLocation(-1.286389, 36.817223);
-        System.out.println("Bus Location: " + bus1.getCurrentLocation());
+            Bus bus = new Bus(busId, route, rate);
 
-        bus1.stop();
+             input.nextLine();
 
-        System.out.println("Total Vehicles: " + Vehicle.getTotalVehicles());
+             System.out.print("Enter passenger name: ");
+             String name = input.nextLine();
+
+             System.out.print("Enter passenger balance: ");
+             double balance = input.nextDouble();
+
+            Passenger passenger = new Passenger(name, balance);
+
+            bus.start();
+
+            double fare = bus.calculateFare();
+            System.out.println("Calculated Fare: " + fare);
+
+            passenger.displayRole();
+            passenger.pay(fare);
+
+             System.out.print("Enter bus latitude: ");
+             double lat = input.nextDouble();
+
+             System.out.print("Enter bus longitude: ");
+             double lon = input.nextDouble();
+
+            bus.updateLocation(lat, lon);
+
+            System.out.println("Total Vehicles: " + Vehicle.getTotalVehicles());
+
+        }
+
+         catch (Exception e) {
+             System.out.println("Invalid input! Please enter correct data.");
+        }
+
+         finally {
+             System.out.println("Program execution completed.");
+             input.close();
+        }
     }
 }

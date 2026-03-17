@@ -2,8 +2,8 @@ public class Passenger extends Person implements Payable {
 
     private double walletBalance;
 
-    public Passenger(String id, String name, double walletBalance) {
-        super(id, name);
+    public Passenger(String name, double walletBalance) {
+        super(name);
         this.walletBalance = walletBalance;
     }
 
@@ -25,7 +25,6 @@ public class Passenger extends Person implements Payable {
         }
     }
 
-    @Override
     public void displayRole() {
         System.out.println("Role: Passenger");
     }

@@ -1,22 +1,14 @@
 public class Bus extends Vehicle {
 
-    private String busType;
+    private double rate;
 
-    public Bus(String vehicleId, int capacity, Route route, String busType) {
-        super(vehicleId, capacity, route);
-        this.busType = busType;
+    public Bus(String vehicleId, Route route, double rate) {
+        super(vehicleId, route);
+        this.rate = rate;
     }
 
-    public String getBusType() {
-        return busType;
-    }
+    public double calculateFare() {
+        return route.getDistance() * rate;
 
-    @Override
-    public double calculateFare(double distance) {
-        if (busType.equalsIgnoreCase("Express")) {
-            return distance * 2.0;
-        } else {
-            return distance * 1.5;
-        }
     }
 }
