@@ -1,10 +1,12 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class TransportSystem {
 
     public static void main(String[] args) {
 
          Scanner input = new Scanner(System.in);
+            ArrayList<Passenger> passengers = FileHandler.loadPassengers();
 
          try {
 
@@ -12,7 +14,7 @@ public class TransportSystem {
              double distance = input.nextDouble();
             Route route = new Route(distance);
 
-             input.nextLine(); // clear buffer
+             input.nextLine();
 
              System.out.print("Enter Bus ID: ");
              String busId = input.nextLine();
@@ -31,7 +33,8 @@ public class TransportSystem {
              double balance = input.nextDouble();
 
             Passenger passenger = new Passenger(name, balance);
-
+                passengers.add(passenger);
+            
             bus.start();
 
             double fare = bus.calculateFare();
@@ -39,7 +42,11 @@ public class TransportSystem {
 
             passenger.displayRole();
             passenger.pay(fare);
-
+                FileHandler.savePassengers(passengers);
+             System.out.println("\nAll Passengers:");
+             for (Passenger p : passengers) {
+                 System.out.println(p.getName() + " - Balance: " + p.getWalletBalance());
+             }
              System.out.print("Enter bus latitude: ");
              double lat = input.nextDouble();
 

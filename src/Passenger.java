@@ -2,6 +2,10 @@ public class Passenger extends Person implements Payable {
 
     private double walletBalance;
 
+    public String toFileString() {
+        return getName() + "," + walletBalance;
+    }
+
     public Passenger(String name, double walletBalance) {
         super(name);
         this.walletBalance = walletBalance;
